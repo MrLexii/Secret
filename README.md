@@ -1,59 +1,127 @@
-# Kdos
+# KDOS
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+> 10 étapes. Une destination. Une surprise.
 
-## Development server
+**KDOS** est un projet personnel et confidentiel prenant la forme d'une enquête interactive répartie en plusieurs étapes.
 
-To start a local development server, run:
+À chaque occasion spéciale (Noël, anniversaire...), une nouvelle carte est remise à son destinataire. Chaque carte contient un QR code permettant d'accéder à une nouvelle étape de l'expérience numérique.
+
+L'objectif : découvrir progressivement une destination et une expérience encore inconnues.
+
+## 🎯 Concept
+
+Le projet repose sur un système de 10 étapes :
+
+- Un petit classeur physique permettant de conserver les différentes cartes.
+- Des cartes au format A4, conçues comme des cartes postales.
+- Un QR code unique pour chaque étape.
+- Une page web dédiée à chaque indice.
+- Une révélation finale lors de la dernière étape.
+
+Chaque étape apporte un nouvel élément sans dévoiler immédiatement la finalité du projet.
+
+## 🗂️ Progression
+
+| Étape | Indice | Statut |
+|:---:|---|:---:|
+| 01 | 🌍 La planète | 🔒 |
+| 02 | ⏳ Le temps | 🔒 |
+| 03 | 🌀 Le chemin | 🔒 |
+| 04 | 📄 L'origami | 🔒 |
+| 05 | 🚪 La porte | 🔒 |
+| 06 | 🌊 L'horizon | 🔒 |
+| 07 | 🕰️ Le rendez-vous | 🔒 |
+| 08 | 📷 La photographie | 🔒 |
+| 09 | ✉️ La dernière pièce | 🔒 |
+| 10 | 🎟️ La révélation | 🔒 |
+
+*Les indices sont volontairement conservés sous forme de symboles afin de préserver le mystère.*
+
+## 🛠️ Technologies
+
+- **Angular** — Framework frontend
+- **TypeScript** — Logique applicative
+- **HTML / SCSS** — Structure et styles
+- **GitHub Pages** — Hébergement et publication
+
+## 🚀 Installation et développement
+
+### Prérequis
+
+- Node.js
+- npm
+- Angular CLI
+
+### Installation
+
+```bash
+git clone <repository-url>
+cd <project-folder>
+npm install
+```
+
+### Serveur de développement
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'application est accessible à l'adresse :
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Build de production
 
 ```bash
-ng generate --help
+ng build --configuration production
 ```
 
-## Building
+Les fichiers générés sont disponibles dans le dossier de sortie Angular (`dist/`).
 
-To build the project run:
+## 🌐 Publication
 
-```bash
-ng build
+Le projet est publié via **GitHub Pages**.
+
+L'application est accessible depuis une URL GitHub Pages, utilisée comme destination des QR codes présents sur les différentes cartes.
+
+Attention à configurer correctement le `base-href` Angular en fonction du nom du dépôt lors du déploiement.
+
+## 📱 QR Codes
+
+Chaque étape dispose de sa propre URL.
+
+Exemple de structure :
+
+```text
+/mission/01
+/mission/02
+/mission/03
+...
+/mission/10
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les QR codes imprimés sur les cartes renvoient directement vers la page correspondante.
 
-## Running unit tests
+Les anciennes étapes restent consultables afin de permettre au destinataire de retrouver l'ensemble des indices découverts.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 🔒 Confidentialité
 
-```bash
-ng test
-```
+Ce projet est une expérience personnelle destinée à un seul destinataire.
 
-## Running end-to-end tests
+Le dépôt et le site ne doivent pas être considérés comme privés ou sécurisés simplement parce que leur URL est peu connue.
 
-For end-to-end (e2e) testing, run:
+Les URL peuvent être partagées et les pages peuvent être découvertes sans QR code. Aucun secret sensible ou information personnelle ne doit donc être stocké dans le code source.
 
-```bash
-ng e2e
-```
+## 📌 État du projet
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**En cours de développement.**
 
-## Additional Resources
+Les différentes étapes, animations et contenus seront intégrés progressivement jusqu'à la révélation finale.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+*Some journeys are worth waiting for.*
+
+**KDOS — PERSONAL PROJECT**
