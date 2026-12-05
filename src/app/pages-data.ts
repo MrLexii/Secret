@@ -1,24 +1,26 @@
 export interface PageInfo {
   id: string;          // utilisé dans l'URL et le QR code
-  emoji: string;
   indice: string;      // nom de l'indice (visible une fois débloqué)
   accroche: string;    // phrase courte sous le titre
   contenu: string[];   // un élément = un paragraphe
   finale?: boolean;
+  video?: string;
+  poster?: string;
 }
 
 export const PAGES: PageInfo[] = [
   {
-    id: 'k7x2q', emoji: '🌍', indice: 'La planète',
+    id: 'k7x2q', indice: 'La planète',
+    video: 'videos/terre.mp4',
+    poster: 'videos/terre.jpg',
     accroche: 'Tout commence quelque part sur la carte.',
     contenu: [
       'Une destination existe, et elle n\'est pas à côté de chez toi.',
-      'Pour l\'instant, retiens une seule chose : il va falloir regarder loin.',
-      'Garde cette carte précieusement. Les suivantes arriveront.'
+      'Pour l\'instant, retiens une seule chose : il va falloir regarder loin.'
     ]
   },
   {
-    id: 'm4p9d', emoji: '⏳', indice: 'Le temps',
+    id: 'm4p9d', indice: 'Le temps',
     accroche: 'Les plus belles choses demandent de la patience.',
     contenu: [
       'Ce voyage ne se prépare pas en un jour, et il ne se révèle pas en une fois.',
@@ -27,7 +29,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'z8w3n', emoji: '🌀', indice: 'Le chemin',
+    id: 'z8w3n', indice: 'Le chemin',
     accroche: 'Ce n\'est pas seulement la destination qui compte.',
     contenu: [
       'Il y a un chemin à parcourir, pas à pas, kilomètre après kilomètre.',
@@ -36,7 +38,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'b5t6r', emoji: '📄', indice: 'L\'origami',
+    id: 'b5t6r', indice: 'L\'origami',
     accroche: 'Une simple feuille, mille façons de la plier.',
     contenu: [
       'Il faut de la patience, de la précision et de la douceur pour transformer une feuille en quelque chose de beau.',
@@ -45,7 +47,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'h2v7c', emoji: '🚪', indice: 'La porte',
+    id: 'h2v7c', indice: 'La porte',
     accroche: 'Certaines portes marquent le début d\'une aventure.',
     contenu: [
       'On ne passe pas une porte comme celle-ci par hasard.',
@@ -54,7 +56,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'q9j4s', emoji: '🌊', indice: 'L\'horizon',
+    id: 'q9j4s', indice: 'L\'horizon',
     accroche: 'Là où le ciel rencontre la mer, le soleil se lève en premier.',
     contenu: [
       'Regarde droit devant toi : l\'horizon est plus proche qu\'il n\'y paraît.',
@@ -63,7 +65,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'f3y8l', emoji: '🕰️', indice: 'Le rendez-vous',
+    id: 'f3y8l', indice: 'Le rendez-vous',
     accroche: 'Une date, quelque part, est déjà cochée.',
     contenu: [
       'Un rendez-vous t\'attend, et il ne se manque pas.',
@@ -72,7 +74,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'x6u1e', emoji: '📷', indice: 'La photographie',
+    id: 'x6u1e', indice: 'La photographie',
     accroche: 'Certains instants méritent d\'être gardés pour toujours.',
     contenu: [
       'Ce voyage laissera des souvenirs, et il faudra de la place pour les ranger.',
@@ -81,7 +83,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'r1g5a', emoji: '✉️', indice: 'La dernière pièce',
+    id: 'r1g5a', indice: 'La dernière pièce',
     accroche: 'Le puzzle est presque complet.',
     contenu: [
       'Tu as maintenant presque tous les éléments entre les mains.',
@@ -91,7 +93,7 @@ export const PAGES: PageInfo[] = [
     ]
   },
   {
-    id: 'w7n2o', emoji: '🎟️', indice: 'La révélation',
+    id: 'w7n2o', indice: 'La révélation',
     accroche: 'Tu as trouvé. Ou presque.',
     finale: true,
     contenu: [

@@ -20,7 +20,8 @@ h1 { margin: 6px 0; font-size: clamp(1.8rem, 6vw, 2.8rem); letter-spacing: .08em
          opacity: 0; animation: apparition .5s ease forwards; }
 
 .numero { position: absolute; top: 8px; left: 12px; font-size: .8rem; font-weight: 700; opacity: .6; }
-.emoji { font-size: 2rem; }
+.cadenas { font-size: 2rem; }
+.grand { font-size: 2.6rem; font-weight: 800; letter-spacing: .05em; line-height: 1; }
 .titre { font-weight: 600; }
 
 .debloquee { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white;

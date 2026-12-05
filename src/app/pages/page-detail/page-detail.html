@@ -1,7 +1,12 @@
 @if (page(); as p) {
-  <main class="etape" [class.finale]="p.finale">
+  @if (p.video) {
+    <video class="video-fond" [src]="p.video" [poster]="p.poster"
+           autoplay muted loop playsinline preload="auto"></video>
+    <div class="voile"></div>
+  }
+
+  <main class="etape" [class.finale]="p.finale" [class.avec-video]="p.video">
     <p class="etiquette">Étape {{ numero() }} / {{ total }}</p>
-    <div class="emoji">{{ p.emoji }}</div>
     <h1>{{ p.indice }}</h1>
     <p class="accroche">{{ p.accroche }}</p>
 

@@ -9,11 +9,9 @@
       </pattern>
     </defs>
 
-    <!-- grille de coordonnées -->
     <rect width="1000" height="1000" fill="url(#petite)"/>
     <rect width="1000" height="1000" fill="url(#grande)"/>
 
-    <!-- boussole -->
     <g class="boussole" transform="translate(830 790)">
       <circle r="115"/>
       <circle r="85"/>
@@ -23,7 +21,6 @@
       <polygon class="sud" points="0,110 14,0 -14,0"/>
     </g>
 
-    <!-- chemin avec 10 points de passage -->
     <polyline class="route"
       points="80,920 200,780 120,640 300,560 260,420 440,360 560,500 700,380 640,220 820,140"/>
     <g class="points">
@@ -56,6 +53,7 @@
     <p class="surtitre">Dossier confidentiel</p>
     <h1>Dix cartes, un secret</h1>
     <p class="slogan">10 étapes. Une destination. Une surprise.</p>
+
     <div class="progression">
       <div class="barre" [style.width.%]="pourcentage()"></div>
     </div>
@@ -67,15 +65,14 @@
       @if (discovery.isFound(p.id)) {
         <a class="carte debloquee" [class.finale]="p.finale"
            [routerLink]="['/mission', p.id]" [style.animation-delay.ms]="i * 70">
-          <span class="numero">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <span class="emoji">{{ p.emoji }}</span>
+          <span class="grand">{{ (i + 1).toString().padStart(2, '0') }}</span>
           <span class="titre">{{ p.indice }}</span>
         </a>
       } @else {
         <div class="carte verrouillee" [class.finale]="p.finale"
              [style.animation-delay.ms]="i * 70">
           <span class="numero">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <span class="emoji">🔒</span>
+          <span class="cadenas">🔒</span>
           <span class="titre">Étape {{ (i + 1).toString().padStart(2, '0') }}</span>
         </div>
       }
@@ -83,8 +80,8 @@
   </div>
 
   @if (discovery.count() === pages.length) {
-    <p class="bravo">✨ Toutes les étapes sont débloquées ✨</p>
+    <p class="bravo">Toutes les étapes sont débloquées</p>
   }
 
-  <footer> © 2026 Lexi / Dossier Confidentiel </footer>
+  <footer>Some journeys are worth waiting for.</footer>
 </main>
