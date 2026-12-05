@@ -1,0 +1,4 @@
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.carte { padding: 20px; border-radius: 8px; background: #3b82f6; color: white;
+         text-align: center; text-decoration: none; }
+.grise { background: #ccc; color: #777; cursor: not-allowed; }

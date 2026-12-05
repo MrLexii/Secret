@@ -1,0 +1,12 @@
+<h1>Accueil</h1>
+<p>{{ discovery.count() }} / {{ pages.length }} pages découvertes</p>
+
+<div class="grille">
+  @for (p of pages; track p.id) {
+    @if (discovery.isFound(p.id)) {
+      <a class="carte" [routerLink]="['/page', p.id]">{{ p.titre }}</a>
+    } @else {
+      <span class="carte grise">🔒 À découvrir</span>
+    }
+  }
+</div>
