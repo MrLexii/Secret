@@ -6,13 +6,14 @@ export interface PageInfo {
   finale?: boolean;
   video?: string;
   poster?: string;
+  fond?: string;
 }
 
 export const PAGES: PageInfo[] = [
   {
     id: 'k7x2q', indice: 'La planète',
     video: 'videos/terre.mp4',
-    poster: 'videos/terre.jpg',
+    poster: 'images/terre.jpg',
     accroche: 'Tout commence quelque part sur la carte.',
     contenu: [
       'Une destination existe, et elle n\'est pas à côté de chez toi.',
@@ -21,6 +22,7 @@ export const PAGES: PageInfo[] = [
   },
   {
     id: 'm4p9d', indice: 'Le temps',
+    fond: 'sablier',
     accroche: 'Les plus belles choses demandent de la patience.',
     contenu: [
       'Ce voyage ne se prépare pas en un jour, et il ne se révèle pas en une fois.',

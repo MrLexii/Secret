@@ -28,3 +28,68 @@ h1 { margin: 0 0 8px; font-size: 2.2rem; }
                  border: 2px dashed #fbbf24; background: rgba(251,191,36,.08); }
 
 @keyframes apparition { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Fond sablier ---------- */
+.fond-sablier { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+                display: flex; align-items: center; justify-content: center;
+                background:
+                  radial-gradient(circle at 50% 45%, rgba(251,191,36,.20), transparent 55%),
+                  linear-gradient(160deg, #0b1020, #1b1530); }
+
+.sablier { width: min(92vw, 80vh, 620px); height: auto; overflow: visible; opacity: .85;
+           filter: drop-shadow(0 0 30px rgba(251,191,36,.35)); }
+
+.sablier .verre { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.55); stroke-width: 3; }
+.sablier .socle { fill: #b45309; }
+.sablier .sable-haut, .sablier .sable-bas { fill: #fbbf24; }
+.sablier .filet { stroke: #fcd34d; stroke-width: 2.5; stroke-dasharray: 3 7; opacity: 0;
+                  animation: grains .5s linear infinite, filet 40s linear infinite; }
+
+.sablier .tourne { transform-box: fill-box; transform-origin: center;
+                   animation: retourne 40s ease-in-out infinite; }
+.sablier .sable-haut { transform-box: fill-box; transform-origin: bottom;
+                       animation: vide 40s linear infinite; }
+.sablier .sable-bas  { transform-box: fill-box; transform-origin: bottom;
+                       animation: remplit 40s linear infinite; }
+
+@keyframes vide     { 0% { transform: scaleY(1); } 80%, 100% { transform: scaleY(0); } }
+@keyframes remplit  { 0% { transform: scaleY(0); } 80%, 100% { transform: scaleY(1); } }
+@keyframes filet    { 0% { opacity: 0; } 1%, 79% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes grains   { to { stroke-dashoffset: -10; } }
+@keyframes retourne { 0%, 88% { transform: rotate(0); } 100% { transform: rotate(180deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sablier .tourne, .sablier .sable-haut, .sablier .sable-bas, .sablier .filet { animation: none; }
+}
+/* ---------- Cadran en filigrane ---------- */
+.cadran { position: absolute; top: 50%; left: 50%;
+          width: max(110vmin, 700px); height: auto;
+          transform: translate(-50%, -50%); opacity: .55; }
+
+.cadran .anneau { fill: none; stroke: rgba(251,191,36,.35); stroke-width: 3; }
+.cadran .anneau.fin { stroke: rgba(251,191,36,.18); stroke-width: 1.5; }
+.cadran .graduation { stroke: rgba(251,191,36,.22); stroke-width: 2; }
+.cadran .graduation.heure { stroke: rgba(251,191,36,.45); stroke-width: 5; }
+.cadran .aiguille { stroke: rgba(251,191,36,.40); stroke-linecap: round;
+                    transform-origin: 500px 500px; }
+.cadran .longue { stroke-width: 5; animation: tourne-aiguille 120s linear infinite; }
+.cadran .courte { stroke-width: 9; animation: tourne-aiguille 1440s linear infinite; }
+.cadran .centre { fill: rgba(251,191,36,.5); }
+
+@keyframes tourne-aiguille { to { transform: rotate(360deg); } }
+
+/* ---------- Poussière dorée ---------- */
+.poussiere { position: absolute; bottom: -10px; border-radius: 50%;
+             background: #fcd34d; opacity: 0; box-shadow: 0 0 8px rgba(251,191,36,.8);
+             animation: monte linear infinite; }
+
+@keyframes monte {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: .7; }
+  90%  { opacity: .5; }
+  100% { transform: translate(var(--derive), -110vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cadran .aiguille, .poussiere { animation: none; }
+}

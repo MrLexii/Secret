@@ -17,6 +17,15 @@ export class PageDetail {
     return (i + 1).toString().padStart(2, '0');
   });
   total = PAGES.length;
+  graduations = Array.from({ length: 60 }, (_, i) => i);
+
+  poussieres = Array.from({ length: 28 }, () => ({
+    left: Math.random() * 100,
+    taille: 2 + Math.random() * 3,
+    delay: -Math.random() * 30,
+    duree: 18 + Math.random() * 18,
+    derive: (Math.random() - 0.5) * 80
+  }));
 
   private discovery = inject(DiscoveryService);
   private router = inject(Router);
