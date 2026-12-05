@@ -1,12 +1,90 @@
-<h1>Accueil</h1>
-<p>{{ discovery.count() }} / {{ pages.length }} pages découvertes</p>
+<div class="fond" aria-hidden="true">
+  <svg class="carte-fond" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="petite" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(147,197,253,.07)" stroke-width="1"/>
+      </pattern>
+      <pattern id="grande" width="200" height="200" patternUnits="userSpaceOnUse">
+        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="rgba(147,197,253,.16)" stroke-width="1.5"/>
+      </pattern>
+    </defs>
 
-<div class="grille">
-  @for (p of pages; track p.id) {
-    @if (discovery.isFound(p.id)) {
-      <a class="carte" [routerLink]="['/page', p.id]">{{ p.titre }}</a>
-    } @else {
-      <span class="carte grise">🔒 À découvrir</span>
-    }
+    <!-- grille de coordonnées -->
+    <rect width="1000" height="1000" fill="url(#petite)"/>
+    <rect width="1000" height="1000" fill="url(#grande)"/>
+
+    <!-- boussole -->
+    <g class="boussole" transform="translate(830 790)">
+      <circle r="115"/>
+      <circle r="85"/>
+      <line x1="-130" y1="0" x2="130" y2="0"/>
+      <line x1="0" y1="-130" x2="0" y2="130"/>
+      <polygon class="nord" points="0,-110 14,0 -14,0"/>
+      <polygon class="sud" points="0,110 14,0 -14,0"/>
+    </g>
+
+    <!-- chemin avec 10 points de passage -->
+    <polyline class="route"
+      points="80,920 200,780 120,640 300,560 260,420 440,360 560,500 700,380 640,220 820,140"/>
+    <g class="points">
+      <circle cx="80"  cy="920" r="9"/>
+      <circle cx="200" cy="780" r="9"/>
+      <circle cx="120" cy="640" r="9"/>
+      <circle cx="300" cy="560" r="9"/>
+      <circle cx="260" cy="420" r="9"/>
+      <circle cx="440" cy="360" r="9"/>
+      <circle cx="560" cy="500" r="9"/>
+      <circle cx="700" cy="380" r="9"/>
+      <circle cx="640" cy="220" r="9"/>
+      <circle class="dernier" cx="820" cy="140" r="14"/>
+    </g>
+  </svg>
+
+  @for (c of confettis; track $index) {
+    <span class="confetti"
+          [style.left.%]="c.left"
+          [style.animation-delay.s]="c.delay"
+          [style.animation-duration.s]="c.duree"
+          [style.width.px]="c.taille"
+          [style.height.px]="c.taille * 1.6"
+          [style.background]="c.couleur"></span>
   }
 </div>
+
+<main class="accueil">
+  <header>
+    <p class="surtitre">Dossier confidentiel</p>
+    <h1>Dix cartes, un secret</h1>
+    <p class="slogan">10 étapes. Une destination. Une surprise.</p>
+    <div class="progression">
+      <div class="barre" [style.width.%]="pourcentage()"></div>
+    </div>
+    <p class="compteur">{{ discovery.count() }} / {{ pages.length }} étapes débloquées</p>
+  </header>
+
+  <div class="grille">
+    @for (p of pages; track p.id; let i = $index) {
+      @if (discovery.isFound(p.id)) {
+        <a class="carte debloquee" [class.finale]="p.finale"
+           [routerLink]="['/mission', p.id]" [style.animation-delay.ms]="i * 70">
+          <span class="numero">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="emoji">{{ p.emoji }}</span>
+          <span class="titre">{{ p.indice }}</span>
+        </a>
+      } @else {
+        <div class="carte verrouillee" [class.finale]="p.finale"
+             [style.animation-delay.ms]="i * 70">
+          <span class="numero">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="emoji">🔒</span>
+          <span class="titre">Étape {{ (i + 1).toString().padStart(2, '0') }}</span>
+        </div>
+      }
+    }
+  </div>
+
+  @if (discovery.count() === pages.length) {
+    <p class="bravo">✨ Toutes les étapes sont débloquées ✨</p>
+  }
+
+  <footer> © 2026 Lexi / Dossier Confidentiel </footer>
+</main>

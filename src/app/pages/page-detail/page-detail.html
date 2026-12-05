@@ -1,5 +1,16 @@
 @if (page(); as p) {
-  <h1>{{ p.titre }}</h1>
-  <p>{{ p.contenu }}</p>
-  <a routerLink="/">← Retour à l'accueil</a>
+  <main class="etape" [class.finale]="p.finale">
+    <p class="etiquette">Étape {{ numero() }} / {{ total }}</p>
+    <div class="emoji">{{ p.emoji }}</div>
+    <h1>{{ p.indice }}</h1>
+    <p class="accroche">{{ p.accroche }}</p>
+
+    <div class="texte">
+      @for (para of p.contenu; track $index) {
+        <p [style.animation-delay.ms]="300 + $index * 250">{{ para }}</p>
+      }
+    </div>
+
+    <a class="retour" routerLink="/">← Retour à l'accueil</a>
+  </main>
 }

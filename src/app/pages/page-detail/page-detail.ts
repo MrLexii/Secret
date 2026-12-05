@@ -6,11 +6,17 @@ import { DiscoveryService } from '../../discovery.service';
 @Component({
   selector: 'app-page-detail',
   imports: [RouterLink],
-  templateUrl: './page-detail.html'
+  templateUrl: './page-detail.html',
+  styleUrl: './page-detail.css'
 })
 export class PageDetail {
   id = input<string>();
   page = computed(() => PAGES.find(p => p.id === this.id()));
+  numero = computed(() => {
+    const i = PAGES.findIndex(p => p.id === this.id());
+    return (i + 1).toString().padStart(2, '0');
+  });
+  total = PAGES.length;
 
   private discovery = inject(DiscoveryService);
   private router = inject(Router);
