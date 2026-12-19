@@ -33,6 +33,8 @@ export const PAGES: PageInfo[] = [
   },
   {
     id: 'z8w3n', indice: 'Le chemin',
+    video: 'videos/chemin.mp4',
+    poster: 'images/chemin.jpg',
     accroche: 'Ce n\'est pas seulement la destination qui compte.',
     contenu: [
       'Il y a un chemin à parcourir, pas à pas, kilomètre après kilomètre.',

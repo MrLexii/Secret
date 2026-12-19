@@ -72,6 +72,15 @@ L'application est accessible à l'adresse :
 http://localhost:4200
 ```
 
+Push et Pull :
+
+```text
+git add *
+git commit -m "[FIX] Description du changement"
+git push
+ng deploy --base-href=/Secret/
+```
+
 ### Build de production
 
 ```bash
@@ -121,7 +130,4 @@ Les URL peuvent être partagées et les pages peuvent être découvertes sans QR
 Les différentes étapes, animations et contenus seront intégrés progressivement jusqu'à la révélation finale.
 
 ---
-
-*Some journeys are worth waiting for.*
-
 **KDOS — PERSONAL PROJECT**
