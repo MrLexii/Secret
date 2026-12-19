@@ -17,7 +17,8 @@ export const PAGES: PageInfo[] = [
     accroche: 'Tout commence quelque part sur la carte.',
     contenu: [
       'Une destination existe, et elle n\'est pas à côté de chez toi.',
-      'Pour l\'instant, retiens une seule chose : il va falloir regarder loin.'
+      'Pour l\'instant, retiens une seule chose : il va falloir regarder loin.',
+      'Tu n\'as pas besoin de savoir où tu vas, mais tu dois savoir que tu y vas.'
     ]
   },
   {
@@ -35,7 +36,7 @@ export const PAGES: PageInfo[] = [
     accroche: 'Ce n\'est pas seulement la destination qui compte.',
     contenu: [
       'Il y a un chemin à parcourir, pas à pas, kilomètre après kilomètre.',
-      'Rien ne sert de courir : mais parfois, courir fait partie du plan.',
+      'Tantôt droits, tantôt tordus, mais ils mènent toujours quelque part.',
       'Continue d\'avancer, une étape à la fois.'
     ]
   },
@@ -43,9 +44,9 @@ export const PAGES: PageInfo[] = [
     id: 'b5t6r', indice: 'L\'origami',
     accroche: 'Une simple feuille, mille façons de la plier.',
     contenu: [
-      'Il faut de la patience, de la précision et de la douceur pour transformer une feuille en quelque chose de beau.',
-      'Cet indice vient d\'un pays où l\'on prend le temps de bien faire les choses.',
-      'Tu commences peut-être à avoir une idée. Garde-la pour toi.'
+      'Il faut de la patience, de la précision et de la douceur.',
+      'Chaque pli est un pas vers la forme finale.',
+      'Ne te précipite pas : prends le temps de bien faire chaque étape.'
     ]
   },
   {
@@ -54,7 +55,7 @@ export const PAGES: PageInfo[] = [
     contenu: [
       'On ne passe pas une porte comme celle-ci par hasard.',
       'Elle sépare l\'ordinaire de quelque chose de spécial.',
-      'Tu es à mi-chemin : la suite est de plus en plus proche.'
+      'Tu franchiras un seuil qui te mènera vers une expérience unique.'
     ]
   },
   {
@@ -62,8 +63,8 @@ export const PAGES: PageInfo[] = [
     accroche: 'Là où le ciel rencontre la mer, le soleil se lève en premier.',
     contenu: [
       'Regarde droit devant toi : l\'horizon est plus proche qu\'il n\'y paraît.',
-      'Au bout de ce chemin, il y a un lever de soleil qui vaut le détour.',
-      'Plus que quelques cartes.'
+      'Devant tes yeux, il y a un lever de soleil qui vaut le détour.',
+      'Même si tu ne le vois pas encore, il est là, bientôt prêt à t\'accueillir.'
     ]
   },
   {
@@ -72,7 +73,7 @@ export const PAGES: PageInfo[] = [
     contenu: [
       'Un rendez-vous t\'attend, et il ne se manque pas.',
       'La date est fixée. Tu la connaîtras bientôt.',
-      'En attendant, prépare-toi : pas seulement tes valises.'
+      'En attendant, prépare-toi et bloque ton agenda'
     ]
   },
   {
