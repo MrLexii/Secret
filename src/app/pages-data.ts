@@ -80,9 +80,9 @@ export const PAGES: PageInfo[] = [
     id: 'x6u1e', indice: 'La photographie',
     accroche: 'Certains instants méritent d\'être gardés pour toujours.',
     contenu: [
-      'Ce voyage laissera des souvenirs, et il faudra de la place pour les ranger.',
-      'Imagine déjà la photo : le sourire, la fatigue, la fierté.',
-      'Il reste deux cartes avant la vérité.'
+      'Ce qui t\'attend laissera des souvenirs, et il faudra de la place pour les ranger.',
+      'Imagine déjà la photo : le sourire, la fatigue, la fierté, la joie.',
+      'Et surtout n\'oublie pas de profiter de chaque instant, car il passera vite.'
     ]
   },
   {
@@ -91,8 +91,7 @@ export const PAGES: PageInfo[] = [
     contenu: [
       'Tu as maintenant presque tous les éléments entre les mains.',
       'Relis tes cartes, remets les indices dans l\'ordre, et essaie de deviner.',
-      'La dernière carte contient la réponse. Prends ton temps, respire.',
-      'Quand tu es prête, scanne la dernière.'
+      'La dernière carte contient la réponse, mais elle se mérite, encore un peu de patience.'
     ]
   },
   {
@@ -102,8 +101,8 @@ export const PAGES: PageInfo[] = [
     contenu: [
       'Une planète lointaine. Du temps. Un chemin. Une feuille pliée. Une porte. Un horizon. Un rendez-vous. Un souvenir à construire.',
       'Toutes ces pièces mènent au même endroit : Tokyo.',
-      'Ton cadeau, c\'est le marathon de Tokyo. 42,195 km dans l\'une des villes les plus incroyables du monde, et un voyage pour y aller.',
-      'Date : [à compléter]. Le reste des détails t\'attend en vrai.'
+      'Un marathon, 42,195 km dans l\'une des villes les plus incroyables du monde, et un voyage pour y aller.',
+      'Avec moi, à cette date : [à compléter], pour une durée de 10 jours (même si ca risque d\'être plus).'
     ]
   },
 ];
