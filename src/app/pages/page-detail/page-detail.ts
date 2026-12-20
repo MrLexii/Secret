@@ -2,10 +2,11 @@ import { Component, computed, effect, inject, input, untracked } from '@angular/
 import { Router, RouterLink } from '@angular/router';
 import { PAGES } from '../../pages-data';
 import { DiscoveryService } from '../../discovery.service';
+import { OrigamiFond } from '../../shared/origami-fond/origami-fond';
 
 @Component({
   selector: 'app-page-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, OrigamiFond],
   templateUrl: './page-detail.html',
   styleUrl: './page-detail.css'
 })

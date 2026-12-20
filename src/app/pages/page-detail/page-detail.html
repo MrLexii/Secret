@@ -59,6 +59,11 @@
     <div class="voile"></div>
   }
 
+     @if (p.fond === 'origami') {
+    <app-origami-fond/>
+    <div class="voile"></div>
+  }
+
   <main class="etape" [class.finale]="p.finale" [class.avec-video]="p.video || p.fond">
     <p class="etiquette">Étape {{ numero() }} / {{ total }}</p>
     <h1>{{ p.indice }}</h1>

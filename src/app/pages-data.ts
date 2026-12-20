@@ -44,6 +44,7 @@ export const PAGES: PageInfo[] = [
   },
   {
     id: 'b5t6r', indice: 'L\'origami',
+    fond: 'origami',
     accroche: 'Une simple feuille, mille façons de la plier.',
     contenu: [
       'Il faut de la patience, de la précision et de la douceur.',
